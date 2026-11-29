@@ -1,0 +1,18 @@
+# 全部关闭换行符转换：本项目的文件对 CRLF/LF 极度敏感，必须按字节原样存取。
+#   · 一键提权.bat  必须是 GBK + CRLF（坑 P26 / P83）
+#   · 设备端 *.sh   必须是 LF（坑 P48）
+# 任何自动转换都会让入口失效，所以这里一刀切 -text。
+* -text
+
+# 二进制：不参与 diff / merge
+*.ko   binary
+*.so   binary
+*.bin  binary
+*.img  binary
+*.elf  binary
+*.apk  binary
+*.zip  binary
+*.jar  binary
+*.png  binary
+*.gz   binary
+*.tar  binary

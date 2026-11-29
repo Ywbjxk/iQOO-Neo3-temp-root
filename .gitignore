@@ -1,0 +1,45 @@
+# ── 不随仓库分发的东西（重要）────────────────────────────
+
+# 厂商固件与设备 dump：版权归厂商，仅本地推导用
+fw/
+dump_*/
+*.img
+*.elf
+vmlinux*
+kernel*.bin
+
+# 第三方产物：请从各自官方发布页获取
+ref/
+模块/
+GhostLock/
+*.apk
+*.jks
+*.keystore
+keystore/
+
+# 预编译输出（由 exploit/src、exploit/ko 生成）
+exploit/out/
+exploit/archive/
+dist/
+app/build/
+app/assets/pkg/
+build_pd1981/
+*.ko
+*.old.ko
+
+# 工具链（官方可下载，2.0 G）
+tools/android-ndk-r26d/
+tools/dex/
+tools/apk/
+tools/ghost_assets/
+
+# 本地环境与私人记录
+.workbuddy/
+.tmp/
+*.log
+*.tmp
+__pycache__/
+*.pyc
+Thumbs.db
+desktop.ini
+.DS_Store
