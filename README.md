@@ -27,15 +27,22 @@
 
 ---
 
+## 下载
+
+手机端 App：[Releases](https://github.com/Ywbjxk/iQOO-Neo3-temp-root/releases) → `PD1981-OneKey.apk`。
+
+App 自带全部所需文件（约 7.6 MB），装好后不需要再往手机里放任何东西，也不需要电脑。
+
 ## 使用
 
-**有电脑**：双击 `一键提权.bat`（校验 → 推送 → 执行 → 自检）。
+1. 安装 App，点「① 申请 Shizuku 权限」，在 Shizuku 弹窗里点允许；
+2. 点「② 提权」，等日志跑完；
+3. 成功标志：`uid=0`、`overlay=1`、`certs` 大于 100、`/system/bin/su` 存在。
 
-**没电脑**（Shizuku 无线调试模式）：
+**前置条件**：Shizuku 必须已安装并处于运行状态。未 root 的设备，Shizuku 每次开机都要
+用电脑 adb（无线调试）拉起一次 —— 这一步 App 替代不了。已 root 的设备可让 Shizuku 以 root 启动。
 
-```sh
-sh /sdcard/Download/phone/go.sh
-```
+**有电脑**：双击 `一键提权.bat`（校验 → 推送 → 执行 → 自检），效果与 App 相同。
 
 **已有 shell**：
 
