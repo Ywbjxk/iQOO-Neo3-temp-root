@@ -12,12 +12,11 @@ SDK=${ANDROID_SDK:-"$LOCALAPPDATA/Android/Sdk"}
 BT="$SDK/build-tools/35.0.0"
 AJAR="$SDK/platforms/android-35/android.jar"
 APKSIGNER="$BT/apksigner.bat"
-# 签名密钥放 keystore/（会进仓库）：以前放 dist/ghost/，清一次构建产物就把密钥清了，
-# 结果每个构建机生成新密钥、APK 签名对不上、手机得卸载重装。
-KS=keystore/ghost.keystore
-KSPASS=${KSPASS:-ghost123}
+KS=${KS:-keystore/ghost.keystore}
+# 签名口令不入库：构建前先 export KSPASS=<口令>
+: "${KSPASS:?请先 export KSPASS=<签名口令>}"
 if [ ! -f "$KS" ]; then
-    echo "==> 生成签名密钥 $KS（只需一次，之后请提交到仓库）"
+    echo "==> 生成签名密钥 $KS（只需一次，之后自己妥善保管）"
     mkdir -p "$(dirname "$KS")"
     keytool -genkeypair -keystore "$KS" -storetype PKCS12 -alias ghost \
             -keyalg RSA -keysize 2048 -validity 10000 \

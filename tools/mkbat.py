@@ -7,7 +7,7 @@ cd /d "%~dp0"
 setlocal enabledelayedexpansion
 title PD1981 临时 root - 只提权
 
-rem ===== 固定配置（改这里之前先看交接文档 §1.2）=====
+rem ===== 固定配置（改这里之前先看 run.sh 头部的说明）=====
 set "KO=exploit\out\ksu_dev_ok.ko"
 set "KO_MD5=55806dba31402b068e9bb035527de1a7"
 set "TMPD=%TEMP%\pd1981"
